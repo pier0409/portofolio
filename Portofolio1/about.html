@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang · Prila Fathur Rizqi</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, #0d1f2d 0%, #1a3142 100%);
+      border-radius: 30px;
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(42,109,140,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text {
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ecf3fc 0%, #9ac4e4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #a0c4e2;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #1e4d6b;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #d4e8ff;
+      margin-top: 1rem;
+    }
+    .hero-image {
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-image img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #2a6d8c;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    .hero-image img:hover {
+      transform: scale(1.05);
+      border-color: #3a8daf;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2a6d8c, #1e4d6b);
+      z-index: -1;
+      opacity: 0.5;
+    }
+    .about-content {
+      background: #0f1e2e;
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 1rem 0;
+      border: 1px solid #1b3b52;
+      transition: all 0.3s ease;
+    }
+    .about-content:hover {
+      border-color: #2a6d8c;
+      transform: translateY(-3px);
+    }
+    .timeline-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid #1b3b52;
+      transition: all 0.2s ease;
+    }
+    .timeline-item:hover {
+      padding-left: 0.5rem;
+      border-bottom-color: #2a6d8c;
+    }
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+    .timeline-year {
+      display: inline-block;
+      background: #1e4d6b;
+      padding: 0.2rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.75rem;
+      margin-right: 1rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .info-card {
+      background: linear-gradient(135deg, #0a1929 0%, #0d1f2d 100%);
+      border-radius: 15px;
+      padding: 1.2rem;
+      border: 1px solid #1b3b52;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+      border-color: #2a6d8c;
+      background: linear-gradient(135deg, #0d1f2d 0%, #102433 100%);
+    }
+    .info-card h3 {
+      font-size: 0.8rem;
+      color: #7fb4d4;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+    .info-card p {
+      font-size: 1rem;
+      color: #ecf3fc;
+      font-weight: 500;
+    }
+    .info-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .skill-item {
+      background: linear-gradient(135deg, #1a3a52 0%, #1e4d6b 100%);
+      padding: 0.6rem 1.3rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #ecf3fc;
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+    .skill-item:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #1e4d6b 0%, #2a6d8c 100%);
+      box-shadow: 0 5px 15px rgba(42,109,140,0.3);
+    }
+    .two-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-title span {
+      font-size: 1.8rem;
+    }
+    .section-title h2 {
+      margin-bottom: 0;
+      border-left: none;
+      padding-left: 0;
+    }
+    .quote-text {
+      font-style: italic;
+      border-left: 3px solid #2a6d8c;
+      padding-left: 1.5rem;
+      color: #b6cee8;
+      line-height: 1.8;
+    }
+    @media (max-width: 768px) {
+      .about-hero {
+        text-align: center;
+      }
+      .hero-text {
+        text-align: center;
+      }
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'"></a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="about.html" class="nav-link active">Tentang</a></li>
+        <li><a href="projects.html" class="nav-link">Proyek</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+      </ul>
+      <a href="contact.html" class="nav-btn">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+    <!-- Hero Section dengan Gambar -->
+    <section class="about-hero">
+      <div class="hero-text">
+        <h1>Prila Fathur Rizqi</h1>
+        <p>Mahasiswa Aktif Teknik Informatika</p>
+        <span class="hero-badge">✨ Berdedikasi & Siap Belajar</span>
+      </div>
+      <div class="hero-image">
+        <img src="images/photo.jpeg" alt="Foto Prila Fathur Rizqi" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%231a3a52\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%2388b8d4\' font-size=\'16\'%3E📷 Foto%3C/text%3E%3C/svg%3E'">
+      </div>
+    </section>
+
+    <!-- Data Diri -->
+    <div class="two-columns">
+      <section class="about-content">
+        <div class="section-title">
+          <span>📋</span>
+          <h2>Data Diri</h2>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon">🎂</div>
+            <h3>Tempat / Tanggal Lahir</h3>
+            <p>Garut, 09 Agustus 2004</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">👤</div>
+            <h3>Jenis Kelamin</h3>
+            <p>Laki-Laki</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">💍</div>
+            <h3>Status</h3>
+            <p>Belum menikah</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🇮🇩</div>
+            <h3>Kewarganegaraan</h3>
+            <p>Indonesia</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Motivasi / Quote -->
+      <section class="about-content">
+        <div class="section-title">
+          <span>💭</span>
+          <h2>Motivasi</h2>
+        </div>
+        <p class="quote-text">"Kontribusi kecil bisa memberikan dampak besar jika dilakukan dengan hati."</p>
+        <div style="margin-top: 1.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <span>🎯</span>
+            <span style="color: #a0c4e2;">Goal:</span>
+            <span>Menjadi profesional di bidang teknologi yang bermanfaat bagi masyarakat</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tentang Saya / Biografi -->
+    <section class="about-content">
+      <div class="section-title">
+        <span>📖</span>
+        <h2>Tentang Saya</h2>
+      </div>
+      <p>Saya adalah mahasiswa aktif yang memiliki ketertarikan besar dalam kegiatan sosial dan kerelawanan digital. Meski masih pemula, saya antusias untuk belajar hal-hal baru dan siap membantu sesuai kemampuan yang saya miliki. Saya percaya bahwa kontribusi kecil bisa memberikan dampak besar jika dilakukan dengan hati.</p>
+    </section>
+
+    <!-- Pendidikan -->
+    <section class="about-content">
+      <div class="section-title">
+        <span>🎓</span>
+        <h2>Pendidikan</h2>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2023 - Sekarang</span>
+        <strong>S1 Teknik Informatika</strong><br>
+        Universitas Paramadina
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2020 - 2023</span>
+        <strong>SMK Fauzaniyyah</strong>
+      </div>
+    </section>
+
+    <!-- Pengalaman Organisasi -->
+    <section class="about-content">
+      <div class="section-title">
+        <span>🤝</span>
+        <h2>Pengalaman Organisasi</h2>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2023 - Sekarang</span>
+        <strong>Pelajar NU Sukaresmi</strong>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2023</span>
+        <strong>PAC IPNU Sukaresmi</strong>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2020</span>
+        <strong>PK IPNU-IPPNU Kab. Garut</strong>
+      </div>
+    </section>
+
+    <!-- Kemampuan -->
+    <section class="about-content">
+      <div class="section-title">
+        <span>💡</span>
+        <h2>Kemampuan</h2>
+      </div>
+      <div class="skills-list">
+        <span class="skill-item">📄 Microsoft Word</span>
+        <span class="skill-item">📊 Microsoft Excel</span>
+        <span class="skill-item">📽️ Microsoft PowerPoint</span>
+        <span class="skill-item">🎨 Dasar Canva</span>
+        <span class="skill-item">✏️ Desain Sederhana</span>
+        <span class="skill-item">📱 Pengelolaan Media Sosial (Instagram)</span>
+        <span class="skill-item">💬 Pengelolaan WhatsApp Group</span>
+        <span class="skill-item">✍️ Komunikasi Tertulis</span>
+        <span class="skill-item">👥 Kerja Tim Secara Daring</span>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-social">
+        <a href="https://www.instagram.com/pier_pril" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <img src="images/instagram.png" alt="Instagram" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'white\'%3E%3Cpath d=\'M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4c0 3.2-2.6 5.8-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2z\'/%3E%3C/svg%3E'">
+        </a>
+        <a href="https://x.com/pier_pril" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+          <img src="images/twitter.png" alt="Twitter" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'white\'%3E%3Cpath d=\'M23.44 4.83c-.8.37-1.5.38-2.22.02.93-.56.98-.96 1.32-2.02-.88.52-1.86.9-2.9 1.1-.82-.88-2-1.43-3.3-1.43-2.5 0-4.55 2.04-4.55 4.55 0 .36.04.7.13 1.03-3.78-.2-7.14-2-9.38-4.74-.4.7-.6 1.5-.6 2.3 0 1.58.8 2.97 2.02 3.78-.74-.02-1.44-.23-2.05-.57v.06c0 2.2 1.56 4.03 3.64 4.45-.38.1-.78.15-1.19.15-.3 0-.58-.03-.87-.08.59 1.83 2.3 3.16 4.33 3.2-1.6 1.26-3.6 2-5.7 2-.37 0-.74-.02-1.1-.07 2.04 1.3 4.46 2.06 7.06 2.06 8.48 0 13.12-7.02 13.12-13.12 0-.2-.02-.4-.02-.6.9-.65 1.68-1.46 2.3-2.38z\'/%3E%3C/svg%3E'">
+        </a>
+        <a href="https://github.com/prila821" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <img src="images/github.png" alt="GitHub" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'white\'%3E%3Cpath d=\'M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.1.68-.22.68-.48 0-.24-.01-.88-.01-1.73-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02.8-.22 1.65-.33 2.5-.33.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.69 0 3.83-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .26.18.58.69.48C19.13 20.17 22 16.42 22 12c0-5.52-4.48-10-10-10z\'/%3E%3C/svg%3E'">
+        </a>
+        <a href="https://www.tiktok.com/@swargantara_0" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <img src="images/tiktok.png" alt="TikTok" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'white\'%3E%3Cpath d=\'M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 15.64a6.34 6.34 0 0 0 10.86 4.27 6.34 6.34 0 0 0 1.93-4.58V9.6a6.84 6.84 0 0 0 3.8 1.2V7.63a4.44 4.44 0 0 1-2-.94z\'/%3E%3C/svg%3E'">
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="about.html">Tentang</a>
+        <a href="projects.html">Proyek</a>
+        <a href="contact.html">Kontak</a>
+      </div>
+      <div class="footer-copyright">
+        <p>© 2026 Prila Fathur Rizqi · Mahasiswa & Freelancer</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
